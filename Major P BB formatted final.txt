@@ -1,0 +1,420 @@
+AUTONOMOUS SMART SHOPPING CART WITH RFID BILLING
+AND BLUETOOTH-ASSISTED SPLIT PATH NAVIGATION
+
+Submitted in partial fulfillment of the requirements
+of the degree of
+Bachelor of Engineering
+
+By
+
+Akshay Kenjale            (Roll No. ____)
+Karan Lodh                (Roll No. ____)
+Krishna Halemani          (Roll No. ____)
+Shubham Gupta             (Roll No. ____)
+
+Guide
+Ms. Maheshwari Marne
+
+Department of Electronics and Telecommunication Engineering
+Shree L. R. Tiwari College of Engineering
+Mira Road (E) - 401107
+2025 - 2026
+
+
+Department of Electronics and Telecommunication Engineering
+Shree L. R. Tiwari College of Engineering
+Mira Road (E) - 401107
+
+CERTIFICATE
+
+This is to certify that the project entitled
+"Autonomous Smart Shopping Cart with RFID Billing and Bluetooth-Assisted Split Path Navigation"
+is a bonafide work carried out by:
+
+Akshay Kenjale
+Karan Lodh
+Krishna Halemani
+Shubham Gupta
+
+This work is submitted to the University of Mumbai in partial fulfillment
+for the award of the degree of Bachelor of Engineering in Electronics and
+Telecommunication Engineering.
+
+
+(Ms. Maheshwari Marne)
+GUIDE
+
+(Mrs. Swapna Patil)                              (Dr. Umesh S. Bhadade)
+HOD                                              PRINCIPAL
+
+
+Department of Electronics and Telecommunication Engineering
+Shree L. R. Tiwari College of Engineering
+Mira Road (E) - 401107
+
+PROJECT REPORT APPROVAL
+
+This project report entitled
+"Autonomous Smart Shopping Cart with RFID Billing and Bluetooth-Assisted Split Path Navigation"
+by
+
+Akshay Kenjale
+Karan Lodh
+Krishna Halemani
+Shubham Gupta
+
+is approved for the degree of Bachelor of Engineering in Electronics and
+Telecommunication Engineering.
+
+Examiners
+
+1. ---------------------------------------------
+
+2. ---------------------------------------------
+
+Date:
+Place:
+
+
+DECLARATION
+
+We declare that this written submission for the B.E. project entitled
+"Autonomous Smart Shopping Cart with RFID Billing and Bluetooth-Assisted Split Path Navigation"
+represents our own work. Wherever we have used ideas, figures, or statements from
+other sources, proper acknowledgment has been given. We affirm that this report does
+not contain copied material presented as original, and all writing has been prepared by
+us for this submission.
+
+Akshay Kenjale            (Signature)
+Karan Lodh                (Signature)
+Krishna Halemani          (Signature)
+Shubham Gupta             (Signature)
+
+Date:
+
+
+ACKNOWLEDGEMENT
+
+We express our sincere gratitude to our guide, Ms. Maheshwari Marne, for her
+continuous support, technical direction, and valuable feedback during this project.
+Her guidance helped us improve both the design quality and practical implementation.
+
+We thank our Head of Department, Mrs. Swapna Patil, for providing laboratory support
+and an encouraging environment for project development.
+
+We are also thankful to our Principal, Dr. Umesh S. Bhadade, for motivating us and
+supporting innovation-driven student work.
+
+Finally, we thank all teaching and non-teaching staff of the Electronics and
+Telecommunication Engineering Department for their cooperation throughout this project.
+
+
+ABSTRACT
+
+Modern supermarkets face two major problems: long billing queues and lack of assisted
+movement inside large store layouts. This project presents an autonomous smart shopping
+cart that combines RFID-based billing with line-following navigation. The cart follows a
+predefined track and identifies products using RFID tags, then updates the bill in real time
+on an LCD display.
+
+A key enhancement in this version is split-path handling through Bluetooth remote control.
+When the cart detects a junction where the line divides, it pauses and waits for direction
+input from a Bluetooth Arduino remote. Based on the selected command (left, right, or
+forward), the cart resumes movement along the chosen route. This improves user control
+without sacrificing automation.
+
+The system is developed using Arduino Nano, IR sensors, MFRC522 RFID reader,
+L298N motor driver, DC geared motors, LCD module, and HC-05 Bluetooth module.
+The final solution reduces checkout dependency, supports guided aisle movement,
+and offers a practical base for smart retail automation.
+
+
+PROBLEM STATEMENT
+
+Traditional shopping in large retail stores is time-consuming because customers must
+locate products manually and then wait in long queues for billing. Existing smart trolley
+systems often automate only billing or only movement, but not both together in a balanced,
+low-cost design.
+
+Another practical limitation appears at route intersections: a fully autonomous line follower
+cannot always choose the intended branch according to shopper preference. This reduces
+flexibility in real store navigation.
+
+Therefore, there is a need for a compact embedded system that:
+1. Performs automatic product identification and billing.
+2. Follows store guidance lines with stable motion.
+3. Gives users direct control at split junctions through Bluetooth commands.
+4. Improves shopping speed and convenience without expensive infrastructure.
+
+
+TABLE OF CONTENTS
+
+Chapter 1  Introduction
+1.1 Background
+1.2 Motivation
+1.3 Objectives
+1.4 Scope
+1.5 Report Layout
+
+Chapter 2  Literature Review
+2.1 Overview
+2.2 RFID Billing Systems
+2.3 Line-Following Navigation
+2.4 Smart Trolley Gaps
+2.5 Summary
+
+Chapter 3  System Design
+3.1 Overall Architecture
+3.2 Hardware Design
+3.3 Navigation and Junction Logic
+3.4 RFID Billing Logic
+3.5 Bluetooth Control Logic
+
+Chapter 4  Implementation
+4.1 Hardware Integration
+4.2 Software Development
+4.3 Control Algorithm
+4.4 Testing Method
+
+Chapter 5  Results and Discussion
+5.1 Navigation Performance
+5.2 Billing Performance
+5.3 Bluetooth Junction Response
+5.4 Limitations
+
+Chapter 6  Conclusion and Future Scope
+
+Chapter 7  References
+
+Chapter 8  Appendices
+
+
+LIST OF FIGURES
+
+Fig. 1   Overall Block Diagram
+Fig. 2   Line Following Flowchart
+Fig. 3   RFID Billing Flowchart
+Fig. 4   Bluetooth Split-Path Decision Flow
+Fig. 5   Arduino Nano Board
+Fig. 6   MFRC522 RFID Module
+Fig. 7   IR Sensor Module
+Fig. 8   L298N Motor Driver
+Fig. 9   HC-05 Bluetooth Module
+Fig. 10  16x2 LCD Display
+
+
+LIST OF TABLES
+
+Table 1  Comparison of Existing Smart Cart Approaches
+Table 2  Hardware Components and Specifications
+Table 3  Test Cases for Navigation and Billing
+Table 4  Junction Decision Accuracy
+
+
+CHAPTER 1: INTRODUCTION
+
+1.1 Background
+Retail automation is becoming essential as customer volume increases and fast service
+becomes a competitive requirement. Smart embedded systems can reduce manual effort,
+accelerate checkout, and improve in-store navigation support.
+
+1.2 Motivation
+Customers lose time in two places: locating items and waiting at billing counters.
+A shopping cart that can move along predefined routes and update bill values in real time
+can reduce both delays.
+
+1.3 Objectives
+1. Build a shopping cart with automatic RFID-based billing.
+2. Implement reliable line-following for aisle navigation.
+3. Add Bluetooth-based direction control at line split points.
+4. Display live billing data on onboard LCD.
+5. Develop a low-cost and reproducible prototype.
+
+1.4 Scope
+The project focuses on controlled indoor navigation using floor tracks, RFID scanning,
+local billing display, and user-driven split selection. Cloud sync, payment gateway, and
+inventory backend are outside current scope.
+
+1.5 Report Layout
+Chapter 2 reviews related systems. Chapter 3 explains design architecture.
+Chapter 4 covers implementation details. Chapter 5 presents results and discussion.
+Chapter 6 concludes the work and lists future improvements.
+
+
+CHAPTER 2: LITERATURE REVIEW
+
+2.1 Overview
+Research in smart retail generally addresses billing automation, robotics, or IoT visibility.
+A fully integrated low-cost cart remains an active area.
+
+2.2 RFID Billing Systems
+RFID-based solutions reduce barcode scanning effort and improve checkout speed by
+reading item tags automatically. However, many designs rely on fixed gateways and do not
+focus on autonomous trolley movement.
+
+2.3 Line-Following Navigation
+Line-following robots are reliable for structured indoor paths using IR reflection sensing.
+They are low-cost and easy to calibrate, making them suitable for store aisle guidance.
+
+2.4 Smart Trolley Gaps
+Many systems lack decision support at intersections. Purely automatic line-following may
+select wrong branches. User-aware routing is often missing in practical implementations.
+
+2.5 Summary
+Literature supports combining RFID and robotic guidance. The identified gap is flexible
+split-line decision handling, which this project addresses using Bluetooth remote control.
+
+
+CHAPTER 3: SYSTEM DESIGN
+
+3.1 Overall Architecture
+The cart uses Arduino Nano as the main controller. Input modules are IR line sensors,
+RFID reader, and Bluetooth receiver. Output modules are motor driver with DC motors
+and LCD display for billing status.
+
+3.2 Hardware Design
+1. Arduino Nano: Central controller.
+2. MFRC522 RFID Reader: Detects tagged products.
+3. IR Sensor Array: Detects path and junction patterns.
+4. L298N Driver + DC Motors: Motion control.
+5. HC-05 Bluetooth Module: Receives left/right/forward commands.
+6. 16x2 LCD: Shows items and total amount.
+
+3.3 Navigation and Junction Logic
+During normal movement, the cart continuously follows the line using IR sensor feedback.
+At split detection, the cart enters hold state and waits for command from Bluetooth remote.
+After receiving a valid command, the controller applies turn logic and rejoins line tracking.
+
+3.4 RFID Billing Logic
+Each item has a unique RFID tag. On scan, item data is mapped to a local product table.
+The total amount is updated instantly and shown on LCD. Duplicate scans are managed by
+ID checking and quantity rules.
+
+3.5 Bluetooth Control Logic
+HC-05 receives simple command characters:
+L = turn left at split
+R = turn right at split
+F = proceed straight
+S = stop
+
+This hybrid approach preserves autonomous movement while allowing user routing control.
+
+
+CHAPTER 4: IMPLEMENTATION
+
+4.1 Hardware Integration
+All modules were connected on a compact trolley frame. Proper power distribution was
+applied using regulated supply for controller and sensors, with separate motor drive path
+for stable movement.
+
+4.2 Software Development
+Firmware was developed in Arduino IDE using modular functions:
+1. Sensor reading and filtering
+2. PID-lite line control logic
+3. RFID scan and bill update
+4. Bluetooth command handler
+5. LCD display update
+
+4.3 Control Algorithm
+Step 1: Initialize peripherals and variables.
+Step 2: Follow line using IR sensor states.
+Step 3: If split detected, stop and wait for Bluetooth command.
+Step 4: Execute selected direction.
+Step 5: Continue line-following.
+Step 6: On RFID scan, update bill and display.
+Step 7: Repeat loop until checkout.
+
+4.4 Testing Method
+Tests were performed on a custom track with straight lines, curves, and split junctions.
+RFID tags were scanned in random order to verify billing correctness. Bluetooth response
+latency was measured at controlled distances.
+
+
+CHAPTER 5: RESULTS AND DISCUSSION
+
+5.1 Navigation Performance
+The cart followed straight and curved paths consistently in indoor conditions. Sensor
+calibration improved stability and reduced oscillation near curve boundaries.
+
+5.2 Billing Performance
+RFID scans were correctly captured within expected read range. Live total updates on LCD
+were clear and reduced dependency on manual checkout calculation.
+
+5.3 Bluetooth Junction Response
+At split points, the cart paused correctly and accepted remote commands. Left/right routing
+worked reliably with low response delay, improving destination flexibility.
+
+5.4 Limitations
+1. Performance can reduce under highly reflective floor surfaces.
+2. RFID read range is limited by tag orientation and placement.
+3. Bluetooth range constraints may affect large store deployment.
+
+Overall, the integrated system meets project goals for guided shopping automation.
+
+
+CHAPTER 6: CONCLUSION AND FUTURE SCOPE
+
+This project demonstrates a practical smart shopping cart that combines RFID billing with
+line-following movement and Bluetooth-assisted split navigation. The design addresses two
+retail pain points: billing delay and in-store movement support.
+
+The updated system intentionally excludes load-cell-based logic and instead emphasizes
+routing flexibility at path splits through user control. This makes the design simpler, more
+maintainable, and easier to prototype in academic labs.
+
+Future work:
+1. Mobile app control instead of basic Bluetooth terminal commands.
+2. Obstacle detection using ultrasonic or ToF sensors.
+3. Cloud-linked billing and inventory sync.
+4. Voice prompts for user guidance.
+5. Integration with store map and recommendation engine.
+
+
+CHAPTER 7: REFERENCES
+
+[1] NXP Semiconductors, "MFRC522 Standard Performance MIFARE Reader IC Datasheet."
+[2] Microchip Technology, "ATmega328P Datasheet."
+[3] STMicroelectronics, "L298 Dual Full-Bridge Driver Datasheet."
+[4] Arduino, "Arduino Nano Documentation," official documentation pages.
+[5] Bluetooth SIG documentation and HC-05 technical notes.
+[6] S. Khedkar and S. Thepade, "RFID-Based Smart Shopping Cart System," journal publication.
+[7] P. Swain and R. Patnaik, "Design of Line Following Robot Using Infrared Sensors," conference publication.
+
+
+CHAPTER 8: APPENDICES
+
+Appendix A: Sample Product Mapping Table
+Tag ID        Product Name          Price (INR)
+0xA1B2C3      Bread                 45
+0xD4E5F6      Milk                  32
+0x112233      Biscuits              25
+
+Appendix B: Sample Bluetooth Command Map
+Command       Action
+L             Left turn at split
+R             Right turn at split
+F             Forward at split
+S             Emergency stop
+
+Appendix C: Sample Pseudocode
+
+START
+Initialize sensors, RFID, Bluetooth, LCD, motors
+WHILE system is ON
+  Read IR sensors
+  IF split detected
+    Stop motors
+    Wait for Bluetooth command
+    Execute turn/forward decision
+  ELSE
+    Continue line-following
+  ENDIF
+
+  IF RFID tag detected
+    Read tag ID
+    Fetch item and price
+    Update total
+    Display on LCD
+  ENDIF
+ENDWHILE
+END

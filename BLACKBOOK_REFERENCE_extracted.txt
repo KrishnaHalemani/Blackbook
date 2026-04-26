@@ -1,0 +1,1164 @@
+Wildlife Tracking System using IoT and
+              Cloud Computing
+
+Submitted in partial fulfillment of the requirements
+                     of the degree of
+
+        Bachelor of Engineering
+
+by
+
+Mr. Pratham Sapkal (26)
+
+Ms. Shrruti Mishra   (19)
+
+Ms. Poornima Salian  (25)
+
+         Guide
+
+Dr. Sweta Padman
+
+Department of Electronics And Telecommunication Engineering
+               Shree L. R. Tiwari College Engineering,
+                         Mira Road (E) ­ 401107.
+                                  2024 - 2025
+       Department of Electronics And Telecommunication
+                                Engineering
+
+              Shree L R Tiwari College of Engineering,
+
+                               Mira Road (E) ­ 401 107.
+
+                          CERTIFICATE
+
+   This is to certify that the project entitled "Wildlife Tracking System using IoT and
+               Cloud Computing" is a bonafide work of the following students
+
+                             Mr. Pratham Sapkal
+                             Ms. Shrruti Mishra
+                            Ms. Poornima Salian
+
+      Submitted to the University of Mumbai in partial fulfillment of the requirement for
+the award of the degree of Bachelor of Electronics And Telecommunication
+Engineering.
+
+(Dr. Sweta Padman)
+
+        GUIDE
+
+(Mrs. Swapna Patil)          (Dr. Deven Shah)
+
+HOD                          PRINCIPAL
+         Department of Electronics And Telecommunication
+                                  Engineering
+
+              Shree L. R. Tiwari College of Engineering,
+
+                               Mira Road (E) ­ 401 107.
+
+         Project Report Approval
+
+This project report entitled "Wildlife Tracking System using IoT and Cloud
+                                     Computing" by
+
+                       Mr. Pratham Sapkal
+                       Ms. Shrruti Mishra
+                       Ms. Poornima Salian
+
+is approved for the degree of Bachelor of Electronics And Telecommunication
+Engineering.
+
+      Examiners
+
+         1.---------------------------------------------
+
+         2.--------------------------------------------
+
+Date:
+Place: 
+                        DECLARATION
+
+We declare that this written submission for the BE project entitled " Wildlife
+Tracking System using IoT and Cloud Computing '' represents our ideas in our
+own words and where others' ideas or words have been included, we have
+adequately cited and referenced the original sources. We also declare that we
+have adhered to all principles of academic honesty and integrity and have not
+misrepresented or fabricated or falsified any idea/data/factsource in our
+submission. We understand that my violation of the above will be cause for
+disciplinary action by the Institute and can also evoke penal action from the
+sources which have thus not been properly cited or from whom proper
+permission has not been taken when needed.
+
+                                                   i
+                   ACKNOWLEDGMENTS
+
+Special thanks to our Guide Dr. Sweta Padman for assisting us to partially
+complete our project on "Wildlife Tracking System using IoT and Cloud
+Computing".
+
+Her expertise and talent in circuit designing and troubleshooting and logical
+regression helped us effectively to partially complete this project.
+
+We would also like to thank our Head of Department Mrs. Swapna Patil madam
+for providing us facilities and labs, which helped us constantly in increasing our
+technical knowledge, and for writing this report.
+
+We are also thankful to our Principal Dr. Deven Shah sir for his continuous
+encouragement throughout the process.
+
+Now, last but not the least, special thanks to all the staff of Electronics &
+Telecommunication Engineering Department for their technical support and
+constant motivation, without which this work would not have become
+successful.
+
+                                                   ii
+                           ABSTRACT
+
+         Wildlife conservation faces significant challenges due to the vast and
+often inaccessible nature of animal habitats. Traditional monitoring methods are
+labor-intensive and time-consuming, providing only limited coverage, making
+it difficult for conservationists to track animal behavior effectively. Existing
+tracking systems primarily rely on short-range communication technologies or
+expensive satellite-based solutions, both of which are impractical for large-scale
+deployments. An IoT-based wildlife tracking system can offer a cost-effective,
+scalable, and real-time solution for monitoring endangered species and
+preserving biodiversity.
+
+         Conservationists struggle with limited coverage and inefficient
+traditional tracking methods such as camera traps and field surveys, which only
+provide localized data. Satellite-based tracking is expensive, making it
+inaccessible for many conservation programs. These challenges highlight the
+urgent need for an efficient tracking system that ensures continuous monitoring
+and reduces human intervention.
+
+         An IoT-enabled wildlife tracking system can transform conservation
+efforts by integrating real-time location tracking, long-range communication,
+and cloud-based data storage. GPS-enabled tracking devices, which are small
+and lightweight, can be attached to animals to monitor their movements. These
+devices operate on low power, ensuring extended battery life. LoRa-based
+communication is employed to transmit data over long distances with minimal
+power consumption, making it ideal for remote regions where cellular networks
+are unavailable. LoRa-based networks are cost-effective and enable real-time
+data transmission. GPS location data from the tracking devices is transmitted to
+a central cloud platform for storage and analysis. Geo-fencing technology
+creates virtual boundaries around restricted areas to prevent animals from
+entering human-populated zones, reducing conflicts. Conservationists receive
+real-time alerts if an animal crosses predefined boundaries, allowing for swift
+intervention. The use of such technology significantly contributes to the
+protection of wildlife and the preservation of biodiversity for future generations.
+
+                                                   iii
+                PROBLEM STATEMENT
+
+            Wildlife conservation faces numerous challenges stemming
+from the vastness and inaccessibility of natural habitats, which make it
+difficult to monitor animal behavior and movement effectively. Traditional
+methods such as camera traps and field surveys are labor-intensive, time-
+consuming, and offer only localized and sporadic data. While satellite-
+based tracking solutions exist, they are prohibitively expensive for many
+conservation programs, making them unsuitable for widespread
+deployment. The limitations of these conventional approaches underscore
+the urgent need for a more efficient, scalable, and cost-effective solution to
+monitor wildlife in real time, particularly in remote regions where cellular
+connectivity is often unavailable.
+
+            In response to these challenges, an IoT-based wildlife tracking
+system presents a transformative approach to conservation efforts. By
+integrating real-time GPS tracking, long-range communication
+technologies such as LoRa, and cloud-based data management, this system
+offers continuous and automated monitoring of animal movement across
+vast terrains. GPS-enabled tracking devices, which are small, lightweight,
+and power-efficient, can be attached to animals to track their locations over
+extended periods without frequent maintenance. These devices transmit
+data via LoRa networks, which are ideally suited for low-power, long-range
+communication, making them highly effective in remote environments
+where traditional connectivity is lacking.
+
+            The data collected from these tracking devices is transmitted to
+a central cloud platform, where it can be stored, analyzed, and visualized in
+real time. Advanced features such as geo-fencing enable the creation of
+virtual boundaries around sensitive or restricted areas. If an animal crosses
+one of these boundaries, conservationists are immediately alerted, allowing
+for prompt and informed intervention. This reduces human-wildlife conflict
+and enhances protection efforts by enabling proactive decision-making
+based on real-time data.
+
+                                             iv
+            An IoT-enabled tracking system not only streamlines wildlife
+monitoring but also significantly contributes to biodiversity preservation. It
+reduces the need for extensive human involvement in the field, minimizes
+operational costs, and improves the timeliness and accuracy of data
+collection. Ultimately, such technology represents a crucial step toward
+more effective and sustainable wildlife conservation strategies, ensuring the
+protection of endangered species and the ecosystems they inhabit for future
+generations.
+
+                                             v
+             TABLE OF CONTENT
+
+Chapter No.                        Topic       Pg.
+
+                                               No.
+
+Chapter 1 Introduction                         01
+
+             1.1 Background                    02
+
+             1.2 Motivation                    02
+
+             1.3 Problem Statement             02
+
+             1.4 Proposed Solution             03
+
+             1.5 Aims and Objective            03
+
+             1.6 Layout of Report              04
+
+Chapter 2 Literature Review                    05
+
+             2.1 Overview of literature        06
+
+             2.2 Literature Survey             07
+
+Chapter 3 System Design                        09
+
+             3.1 Block Diagram                 10
+
+             3.2 Hardware Components           17
+
+Chapter 4 Implementation                       29
+
+             4.1 Hardware Setup                30
+
+             4.2 Data Transmission             32
+
+             4.3 Cloud Integration             33
+
+             4.4 Web Dashboard for Monitoring  34
+
+Chapter 5 Results and Discussions              35
+
+             5.1 Result and Discussion         36
+
+             5.2 Output Snapshots (Software)   36
+
+             5.3 Output Snapshots (Hardware)   39
+
+Chapter 6 Conclusion and Future Scope          40
+
+             6.1 Conclusion                    41
+
+             6.2 Future Scope                  41
+
+Chapter 7 References                           42
+
+Chapter 8 Appendices                           44
+
+                             vi
+          LIST OF FIGURES
+
+ FIG. NO  TOPIC                                PG NO
+3.1a      Block diagram                           10
+3.1b      LoRa Node(Flowchart)                    11
+3.1c      LoRa Gateway(Flowchart)                 13
+3.1d      Firebase Cloud (Flowchart)              14
+3.1e      Web-Dashboard(Flowchart)                16
+3.2a      Arduino Nano                            17
+3.2b      ESP8266                                 18
+3.2c      GPS Module                              18
+3.2d      LoRa Module(RYLR-998)                   19
+3.2e      DHT11                                   19
+3.2f      Battery(lithium-ion)                    20
+3.2g      Solar Cell                              20
+3.2h      Mini Solar Li-Po Charger CN3065         21
+3.2i      DC-DC Boost Module(0.9V-5V) to 5V       21
+3.4a      Firebase Authentication                 23
+3.4b      Firebase Cloud Firestore                24
+3.4c      Firebase Realtime Database              25
+3.4d      Web-Dashboard(Login page)               25
+3.4e      Web-Dashboard(Select Tails Page)        26
+3.4f      Web-Dashboard(Tail1 Data Page)          27
+3.4g      Web-Dashboard(Historical data Page)     28
+4.1a      Lora Node(Circuit Diagram)              30
+4.1b      LoRa Gateway(Circuit Diagram)           31
+5.1a      Login Page                              36
+5.2b      Select tail                             37
+5.2c      Tail1 Data                              37
+5.2d      Excel Data Storing                      38
+5.2e      Tail1 Historical Data                   38
+5.3a      LoRa Gateway Receiver(Hardware)         39
+5.3b      LoRa Gateway Transmitter(Hardware)      39
+
+          vii
+                      List Of Tables
+
+SR.NO TOPIC                           PG.NO
+                                      6-7
+1  Literature Survey
+
+                      viii
+CHAPTER-1: INTRODUCTION
+
+                                      1
+1.1 Background
+
+         Wildlife conservation has gained significant importance due to threats such as habitat
+destruction, climate change, and illegal poaching. Conventional tracking methods, including
+manual observation and radio telemetry, have limitations in terms of coverage, efficiency, and
+real-time data availability. With advancements in the Internet of Things (IoT) and cloud
+computing, innovative tracking solutions now offer real-time insights into animal movements,
+environmental factors, and security threats. By integrating GPS, sensors, and wireless
+communication technologies, IoT-based wildlife monitoring systems collect and transmit data
+to a cloud-based platform for further analysis and visualization.
+
+1.2 Motivation
+
+         This project is driven by the need to enhance wildlife conservation efforts through
+modern technology. Existing tracking solutions are often expensive, inefficient, and labor-
+intensive. By utilizing IoT and cloud technology, real-time data can improve conservation
+strategies, assist researchers in studying animal behaviors, and aid park authorities in
+responding to threats more effectively. Additionally, geofencing and automated alert systems
+can help prevent poaching and ensure the safety of endangered species.
+
+1.3 Problem Statement
+
+         Wildlife conservationists face several challenges, including inefficient tracking
+methods, slow response times to potential threats, and difficulties in monitoring animals across
+vast, remote regions. The lack of instant data availability restricts researchers from analyzing
+animal movement patterns accurately, making it difficult to study migration, habitat
+preferences, and potential threats to species. Traditional tracking techniques, such as radio
+telemetry, require field researchers to be physically present to gather location data, which is
+both time-consuming and resource-intensive. Additionally, some species roam across large
+territories where cellular networks are unavailable, making real-time tracking nearly impossible
+with conventional methods.
+
+         Current wildlife monitoring systems also struggle with power efficiency, as GPS
+tracking devices require frequent recharging or battery replacements, which is impractical for
+
+                                                             2
+long-term studies. The inability to provide automated alerts for geo-fencing or unusual
+movements further exacerbates the challenge of ensuring animal safety.
+
+         Furthermore, a lack of scalable, cloud-integrated solutions limits the ability to store,
+process, and analyze large datasets over extended periods. Without cloud-based data storage
+and analytics, conservationists cannot derive meaningful insights from tracking data to enhance
+wildlife protection strategies. Thus, there is an urgent need for a cost-effective, scalable, and
+energy-efficient wildlife tracking system that provides real-time monitoring, automated alerts,
+and long-term cloud-based data storage, enabling researchers and authorities to make data-
+driven conservation decisions.
+
+1.4 Proposed Solution
+
+         This project introduces an IoT-based Wildlife Tracking System that leverages GPS
+technology, LoRa-based wireless communication, and cloud storage for continuous animal
+monitoring. The system includes low-power GPS tracking devices attached to animals, which
+periodically send location and environmental data to a cloud server via LoRa gateways. The
+cloud platform processes and displays this information using mapping tools, enabling real-time
+tracking and geofencing alerts. This solution offers a reliable, cost-effective, and scalable
+approach to wildlife conservation and monitoring.
+
+1.5 Aims and Objectives
+
+         The primary goal of this project is to design and implement an IoT-based wildlife
+tracking system that delivers real-time data, cloud-based storage, and periodic visualisation to
+support conservation efforts. Specific objectives include:
+
+     Developing an energy-efficient GPS tracking module integrated with LoRa-based
+         communication.
+
+     Implementing a cloud-based infrastructure for storing, visualizing, and analyzing
+         tracking data.
+
+     Utilizing mapping technologies to facilitate real-time location monitoring.
+     Incorporating geofencing to trigger instant alerts for unusual animal movements.
+     Optimizing energy consumption to ensure extended battery life in tracking devices.
+
+                                                             3
+1.6 Layout of Report
+
+         This document is structured as follows:
+ Chapter 1: Introduction, including background, motivation, problem statement, proposed
+solution, aims, and objectives.
+ Chapter 2: Literature Review, covering existing wildlife tracking methods and related
+technological advancements.
+ Chapter 3: System Design, explaining the hardware and software architecture, sensor
+integration, and cloud framework.
+ Chapter 4: Implementation, detailing the hardware setup, firmware development, and cloud
+integration processes.
+ Chapter 5: Results and Discussion, analyzing system performance, data insights, and
+potential enhancements.
+ Chapter 6: Conclusion and Future Scope, summarizing key takeaways and proposing
+improvements for better scalability and efficiency.
+ Chapter 7: References, listing all cited sources and relevant literature.
+ Chapter 8: Appendices, providing supplementary materials such as schematics, code listings,
+and technical documentation.
+
+                                                             4
+CHAPTER-2: LITERATURE REVIEW
+
+                                              5
+2.1 Overview of Literature
+
+         This section presents an in-depth analysis of the existing literature related to wildlife
+tracking and monitoring using IoT and cloud-based technologies. Various research studies have
+explored different approaches, including LoRa, GPS, LPWAN, and cloud integration, to
+enhance the efficiency, reliability, and accuracy of tracking systems. The reviewed studies
+highlight the evolution of technology in animal tracking, emphasizing key factors such as real-
+time data transmission, power efficiency, scalability, and communication reliability.
+
+         The traditional methods of wildlife tracking, such as RFID and GSM-based tracking,
+have posed significant challenges, including high power consumption, limited range, and
+network dependency. The emergence of IoT-driven solutions, particularly those utilizing LoRa
+and LPWAN, has significantly improved tracking efficiency by enabling long-range, low-
+power communication. Additionally, the integration of cloud computing allows researchers and
+conservationists to store, analyze, and access real-time data remotely, ensuring better decision-
+making and prompt responses to potential threats or emergencies.
+
+         Several studies have focused on refining tracking systems by integrating multiple
+technologies. For example, some research has combined GPS with environmental sensors to
+monitor animal health in addition to location tracking. Others have proposed the use of ESP32
+microcontrollers for efficient power management, while cloud platforms facilitate remote data
+access and automated alerts.
+
+2.2 Literature Survey
+
+Ser  Title of Paper  Research/ Application/ Work done in Paper
+
+No
+
+1 LoRa Based Stray Animals Developed a LoRa-based system integrating GPS to
+
+     Tracking System (Hasan track stray animals' health and location, transmitting
+
+     Erdinc Kocer & Bekir data to veterinarians for health monitoring and
+
+     Koçak, 2024)    vaccination tracking. Demonstrated effectiveness in
+
+                     field tests but faced challenges in data transmission
+
+                     under obstructed environments.
+
+                     6
+2 Global Positioning System Investigated the use of GPS and IoT for wildlife
+
+Based Wildlife Animal tracking, highlighting the inefficiencies of RFID and
+
+Tracking System (Pradeep Wi-Fi due to high power consumption. Proposed
+
+K R, Karthik P &  ESP32-based systems for power-efficient tracking and
+
+Niranjanamurthy M, 2023) real-time data transmission, improving conservation
+
+                  efforts.
+
+3 Animal Tracking System Addressed limitations of GSM/LTE-based tracking by
+       based on GPS sensor and adopting LPWAN (LoRaWAN) for cost-effective, long-
+         LPWAN (Zhumaniyaz range animal tracking. Integrated GPS, low-power
+         Mamatnabiyev, 2022) microcontrollers, and health sensors for efficient
+                                          monitoring of cattle in large, unfenced pastures.
+
+4 LoRaWAN based Cattle Explored IoT applications in agriculture using
+       Monitoring Smart System LoRaWAN for real-time cattle tracking. Integrated GPS
+      (Joshitha C, P Kanakaraja, and environmental sensors for health monitoring.
+        Mallela Divya Bhavani, Utilized NodeMCU and Raspberry Pi for data
+      Yerramsetti Naga Venkata processing and cloud connectivity, improving livestock
+          Raman & Tadepalli management.
+             Sravani, 2021)
+
+5 Animal Tracking System Comparing various tracking technologies such as RFID
+        using LoRa Technology and WSN, concluding that LoRa is a cost-effective and
+         (Mallikarjun B C, K V power-efficient solution. Proposed a LoRa-based
+
+     Suresh, R N Sumana, Pooja system for rural animal tracking, reducing battery
+         Supari, Prajwal H S & recharges and improving monitoring efficiency.
+             Pooja P, 2019)
+
+                                             Table 1: Literature Survey
+
+         The literature review indicates a growing shift towards LoRa and LPWAN-based
+solutions for animal tracking due to their long-range communication, low power consumption,
+and cost-effectiveness. While traditional methods like GSM, LTE, and RFID have been widely
+
+                            7
+used, they pose challenges such as high power requirements, network dependency, and limited
+scalability. The integration of IoT, cloud computing, and sensor-based monitoring significantly
+enhances wildlife conservation efforts, enabling real-time data processing, predictive analytics,
+and automated alerts for better decision-making.
+
+         Future research can focus on improving data transmission reliability in obstructed
+environments, optimizing power efficiency, and enhancing multi-sensor integration for better
+wildlife health monitoring. Additionally, implementing machine learning techniques for
+predictive analytics can further improve tracking accuracy and conservation strategies.
+
+                                                             8
+CHAPTER-3: SYSTEM DESIGN
+
+                                      9
+3.1 Block Diagram
+
+                                        Figure 3.1a: Block Diagram
+         This Block diagram presents the complete data flow in a LoRa-based remote monitoring
+system, starting from data collection at the LoRa nodes and ending with visualization on a
+website for remote users.
+         The system begins operation with two independent LoRa nodes, each of which is
+equipped with sensors such as GPS and environmental sensors. These nodes gather real-time
+data from their respective deployment areas. Once the data is collected, it is transmitted
+wirelessly using LoRa communication protocol to a central LoRa gateway. The gateway
+functions as the central receiving unit for all data sent from the LoRa nodes.
+         After receiving the data, the LoRa gateway processes and formats the information and
+acts as a Firebase client. This means the gateway has internet connectivity, typically through
+an onboard Wi-Fi module such as the ESP8266, and is programmed to send the received data
+to Firebase Cloud Firestore. Firestore is a scalable, cloud-hosted NoSQL database that allows
+for real-time storage and synchronization of data across connected clients.
+         Once the data reaches Firebase Cloud Firestore, it becomes available on the internet and
+can be accessed by web-based applications. The website is designed to fetch this data in real-
+time / at regular intervals directly from Firestore. This data is then processed and displayed in
+a user-friendly format on the website. Visualizations such as location markers on maps, graphs
+
+                                                            10
+of sensor readings, and alert notifications can be shown depending on the data type and
+application.
+Remote operators or users, who may be located anywhere with internet access, interact with
+this website. They can view live or historical data, monitor trends, and make decisions based
+on the information displayed. This end-to-end setup allows seamless and real-time monitoring
+of distributed LoRa nodes without the need for physical presence at the sensor locations,
+making it ideal for applications like smart agriculture, wildlife monitoring, and environmental
+sensing.
+Explanation of Components and Flow:
+LoRa Nodes (LoRa Node 1 & LoRa Node 2)
+
+                                   Figure 3.1b: LoRa Node(Flowchart)
+         The LoRa Node Operation Transmitter depicted in the diagram is a solar-powered IoT
+device designed for remote environmental monitoring and location tracking. It integrates
+
+                                                            11
+several functional blocks including power supply, sensors, a microcontroller, and
+communication components, all working together to collect data and transmit it wirelessly over
+long distances using LoRa technology.
+
+         The power supply section ensures autonomous and sustainable operation by utilizing a
+solar cell to harvest energy from sunlight. This energy is regulated and managed by a mini solar
+charger, which then charges a lithium-ion battery. To match the voltage requirements of the
+connected electronic components, a voltage step-up converter is employed. This converter
+ensures that even when the battery voltage is low, it can still supply a stable and sufficient
+voltage to the rest of the system.
+
+         In the sensor section, two critical sensors are used. The DHT11 sensor measures
+environmental parameters such as temperature and humidity, while the Neo6M GPS module
+provides location data including latitude, longitude, and altitude. These sensors are interfaced
+with the microcontroller, which in this setup is an Arduino Nano. The Arduino Nano acts as
+the brain of the system, reading data from the sensors, processing it as necessary, and preparing
+it for transmission.
+
+         The processed data is sent to the communication module, which in this case is the LoRa
+RYLR998. This LoRa module transmits the data over long distances using low-power radio
+signals. The data is received by a LoRa gateway, which could be part of a larger network, a
+custom LoRaWAN gateway setup. This gateway then forwards the received data to a cloud
+platform for real-time monitoring.
+
+                                                            12
+LoRa Gateway
+
+                                 Figure 3.1c: LoRa Gateway(Flowchart)
+         The LoRa Gateway Operation diagram illustrates the working architecture of a solar-
+powered LoRa gateway that receives data from remote LoRa nodes and uploads the data to a
+cloud database, specifically Firebase. This system is designed to be energy-efficient and
+capable of operating in remote or off-grid environments.
+         The power system is the foundation of the gateway's operation. It consists of a solar cell
+that captures energy from sunlight. This energy is regulated and managed by a mini solar
+charger circuit, which ensures safe and efficient charging of a lithium-ion battery. The battery
+stores the harvested solar energy and provides a continuous power supply to all other
+components, allowing the system to operate even during periods without sunlight.
+
+                                                            13
+         In the communication section, the core components are the LoRa RYLR998 module
+and the ESP8266 microcontroller. The LoRa RYLR998 is responsible for receiving data from
+multiple LoRa nodes deployed in the field. These nodes typically send environmental or
+positional data at intervals. The RYLR998 communicates this received data to the ESP8266,
+which acts as both the processing and internet communication unit. The ESP8266 is equipped
+with built-in Wi-Fi, enabling it to transmit the received data to an online platform.
+
+         Once the data is received by the ESP8266, it is sent to Firebase, a cloud-based real-time
+database. This enables centralized storage, real-time access, and remote monitoring of the data
+from anywhere with internet access. The use of Firebase ensures that the system can scale well,
+allows for easy integration with web and mobile applications, and supports real-time data
+visualization.
+
+         To provide local, real-time feedback or diagnostics, an OLED display is connected to
+the system. This display can show live data, system status messages. It is powered by the same
+battery and provides a convenient way to quickly assess system operation without needing to
+access the Firebase backend.
+
+         This gateway design allows for fully autonomous, low-power, long-range data
+acquisition from distributed sensor nodes and ensures the data is made accessible via a cloud
+platform, which is ideal for IoT applications
+Firebase Cloud Firestore (Database in the Cloud)
+
+                                Figure 3.1d: Firebase Cloud(Flowchart)
+         This diagram illustrates a cloud-based data management and visualization architecture
+that integrates IoT devices, Firebase services, Google Sheets, and a web dashboard.
+
+                                                            14
+         The process begins with an ESP8266 microcontroller, which is commonly used in IoT
+applications due to its built-in Wi-Fi capabilities. The ESP8266 collects data from sensors or
+external inputs and sends that data to a cloud platform for storage and processing.
+
+         Firebase serves as the cloud backend in this architecture. Within Firebase, two key
+services are utilized: Authentication and Real-time Storage. Authentication ensures that only
+authorized devices and users can access the data management system, providing a layer of
+security. Real-time Storage is used to store the incoming data in a structured and scalable
+manner. This storage allows continuous and live synchronization of data, meaning that any
+updates are immediately reflected across connected clients.
+
+         Once the data is stored in Firebase, it is then synced to Google Sheets. This
+synchronization allows for an additional layer of data accessibility and backup. Google Sheets
+acts as a secondary platform where data is organized in a tabular format, which can be useful
+for analysis, logging, or further sharing.
+
+         Both Firebase and Google Sheets provide the data to the web dashboard. The dashboard
+is the front-end interface designed for users to process and visually interpret the data. It fetches
+the data directly from Firebase's real-time storage for live updates and from Google Sheets for
+structured, possibly historical views. This web-based visualization platform allows for intuitive
+and interactive display of the data using graphs, charts, tables, or real-time metrics.
+
+         Overall, this system provides a seamless pipeline from IoT data acquisition through
+ESP8266, secure cloud storage and real-time access via Firebase, structured recordkeeping in
+Google Sheets, and user-friendly display on a web dashboard. It is a powerful framework for
+remote monitoring, analytics, and decision-making in real-time applications.
+
+                                                            15
+Website (Display on The Website)
+
+                                Figure 3.1e: Web-Dashboard(Flowchart)
+         This diagram illustrates a comprehensive web-based monitoring and visualization
+system designed to handle both real-time and historical data for multiple tracking devices,
+referred to as "tails." The system integrates user authentication, data processing, and geofencing
+functionalities using Firebase and Google Sheets.
+         The process begins on the website interface at the login page, where a user must
+authenticate through Firebase to access the system. Once authenticated, the user is directed to
+a selection page where they can choose a specific "tail" device to monitor. Each tail device
+corresponds to a specific data stream that can be visualized in real-time or analyzed through
+historical records.
+         Upon selecting a tail, the website fetches both real-time and historical data from
+Firebase's Cloud Firestore. This data is then channeled to two visualization components: one
+for real-time data display and another for historical data display. The real-time data
+visualization component provides a live overview of the selected tail's current status and
+metrics, while the historical data display component allows users to explore patterns, and
+previous data logs.
+
+                                                            16
+         In addition to these visualization features, the system incorporates a geo-fencing
+mechanism linked to an alarm system. If the device exits a predefined geographic boundary, an
+alert is triggered. This enhances the safety and tracking accuracy of the monitored assets.
+
+         Firebase acts as the central cloud service, not only handling user authentication and data
+storage but also syncing all collected data with Google Sheets. This synchronization enables
+structured data storage in spreadsheet format, facilitating backup, third-party integration, /
+further analytics outside the platform.
+
+         The Google Sheets integration also serves as a data source for fetching records,
+supporting the historical display components on the website. Through this well-connected
+architecture, the system ensures reliable, scalable, and interactive monitoring, making it
+suitable for real-world IoT applications where both live and past data insights are critical.
+Key Features of this System:
+
+     Wireless Communication (LoRa): Enables long-range data transmission with minimal
+         power consumption.
+
+     Cloud Storage (Firebase Firestore): Ensures real-time data access from anywhere.
+     Web-based Monitoring: Allows remote operators to track sensor data through a user-
+
+         friendly interface.
+
+3.2 Hardware Components
+
+Microcontroller: Arduino Nano and ESP8266
+         Arduino Nano: This microcontroller is compact, easy to use, and suitable for low-
+
+power IoT applications. It can handle the transmission of sensor data and controls various
+modules in the system.
+
+                                        Figure 3.2a: Arduino Nano
+
+                                                            17
+         ESP8266: A powerful microcontroller with integrated Wi-Fi and Bluetooth
+capabilities, ESP8266 can act as the main controller for data processing and communication. It
+interfaces with sensors, the LoRa module, and Firebase, ensuring that data is transmitted to the
+cloud in real-time.
+
+                                           Figure 3.2b: ESP8266
+GPS Module
+
+         This GPS module provides real-time latitude and longitude coordinates of the animal's.
+It works by acquiring signals from GPS satellites and transmitting location data to the
+microcontroller (Arduino Nano), allowing accurate tracking of animal's movement.
+
+                                         Figure 3.2c: GPS Module
+LoRa Module (RYLR-998)
+
+         The Reyax RYLR998 is a LoRa (Long Range) module designed for low-power, long-
+distance wireless communication. It operates in the 868 MHz and 915 MHz ISM bands, making
+it suitable for IoT applications, GPS tracking, and industrial automation. The module
+communicates via UART (serial interface), making it easy to integrate with microcontrollers
+like Arduino, ESP8266, ESP32, and STM32.
+
+                                                            18
+Features include:
+    · LoRa modulation for long-range data transmission (up to 10 km in ideal conditions).
+    · AES-128 encryption for secure communication.
+    · Low power consumption, making it ideal for battery-operated applications.
+    · Configurable parameters (such as frequency, power, and spreading factor) via AT
+         commands.
+    · Supports mesh networking, allowing multiple nodes to communicate via a gateway.
+
+                                 Figure 3.2d: LoRa Module(RYLR-998)
+DHT11
+
+         The DHT11 is a temperature and humidity sensor that is widely used in IoT applications
+for monitoring environmental conditions. In the context of the wildlife monitoring system, it is
+used to measure and monitor the temperature and humidity levels in the surroundings where
+the cattle are located. This helps in providing additional data related to the wild animal's
+environment, which can be critical for ensuring the animals' health and safety, especially in
+areas prone to extreme weather conditions.
+
+                                            Figure 3.2e: DHT11
+
+                                                            19
+Battery
+         The entire system is powered by a Li-po rechargeable battery that ensures continuous
+
+operation. A suitable battery should provide enough capacity to support the microcontroller,
+DHT11, GPS module, and LoRa module, while ensuring long operational time between
+recharges.
+
+                                     Figure 3.2f: Battery(lithium-ion)
+Solar Cell
+
+         A solar cell is integrated to charge the battery, allowing the system to operate in remote
+locations without frequent human intervention. Solar power ensures sustainability and reduces
+the need for frequent battery replacements, making the system energy-efficient and self-
+sustaining in outdoor environments.
+
+                                           Figure 3.2g: Solar Cell
+Mini Solar Li-Po Charger CN3065
+
+         The CN3065 is a single-cell LiPo (Lithium Polymer) battery charger IC designed for
+solar-powered applications. It is specifically optimized for MPPT (Maximum Power Point
+Tracking) to efficiently charge LiPo batteries using small solar panels.
+
+                                                            20
+                            Figure 3.2h: Mini Solar Li-Po Charger CN3065
+DC-DC Boost Module (0.9V~5V) to 5V
+
+         A DC-DC Boost Module (0.9V~5V to 5V) is a step-up voltage converter that takes low-
+voltage inputs (as low as 0.9V) and boosts them to a stable 5V output. This type of module is
+useful for powering microcontrollers, sensors, and other 5V devices from low-voltage sources
+like single-cell batteries or solar panels.
+
+                        Figure 3.2i: DC ­ DC Boost Module (0.9V~5V) to 5V
+
+3.3 Communication Protocols
+
+         The system employs LoRaWAN for long-range, low-power communication between
+tracking devices and the central gateway. Data is transmitted using a secure and efficient
+protocol to ensure reliable delivery. The ESP8266 connects to Wi-Fi and sends data to Firebase,
+and that data is fetched by the website for visualization, ensuring real-time tracking and
+monitoring. The ESP8266 typically uses HTTP (or HTTPS) over the internet, leveraging its
+Wi-Fi capabilities and the Firebase Realtime Database or Cloud Firestore APIs.
+Components are utilized:
+
+     Wi-Fi Connectivity: The ESP8266 connects to a Wi-Fi network to establish an internet
+         connection.
+
+                                                            21
+     Firebase Libraries: Libraries such as Firebase_ESP_Client.h are used to interact with
+         Firebase Realtime Database and Cloud Firestore.
+
+     HTTPS Requests: Data is sent using HTTP/HTTPS requests to Firebase.
+     Data Format: JSON is used for data transmission, ensuring compatibility with
+
+         Firebase.
+     Authentication: An authentication token is required to access Firebase securely.
+
+3.4 Software Requirements
+
+Arduino IDE
+
+         The Arduino IDE, or Integrated Development Environment, is a software platform that
+allows users to write, compile, and upload code to Arduino-compatible boards. It plays a central
+role in developing embedded systems and electronics projects, particularly for beginners and
+hobbyists. The IDE supports C and C++ programming languages and provides a simplified
+syntax with libraries to control hardware components easily.
+
+         When opened, the Arduino IDE presents a clean interface with essential components
+such as the code editor, message area, text console, toolbar, and menus. The code editor is
+where users write their sketches, which are programs written for Arduino boards. Each sketch
+typically includes two main functions: setup() and loop(). The setup() function runs once when
+the board is powered on or reset, while the loop() function runs continuously, allowing the
+program to perform tasks repetitively.
+
+         The toolbar contains buttons for verifying and uploading code, creating a new sketch,
+opening existing sketches, saving, and accessing the serial monitor. The verify button checks
+the code for errors, and the upload button compiles and transfers the code to the Arduino board
+using a USB or serial connection. The serial monitor allows communication between the board
+and the computer, helping users debug and interact with the system in real-time.
+
+         Under the hood, the IDE uses the avr-gcc compiler for AVR-based boards and integrates
+additional tools for other architectures. It supports a wide range of microcontrollers including
+the ATmega328P used in the Arduino Uno, the ESP8266, ESP32, and STM32 series through
+the Board Manager. Users can install additional board definitions and libraries via the Library
+Manager and Board Manager to expand the functionality of the IDE.
+
+                                                            22
+         The Arduino IDE simplifies the process of programming embedded hardware by
+abstracting low-level complexities. It includes built-in examples and an active community that
+contributes libraries, tutorials, and support. It supports cross-platform use on Windows, macOS,
+and Linux, making it accessible to a wide range of users. With the introduction of Arduino IDE
+2.0, features like a modern user interface, autocompletion, syntax highlighting, and debugging
+tools were added to improve productivity and code management.
+
+         Overall, the Arduino IDE provides an all-in-one environment for developing, testing,
+and deploying microcontroller-based applications, making it a cornerstone tool in the maker
+and IoT development ecosystem.
+Firebase(Backend)
+
+         Firebase is a cloud-based platform developed by Google that offers essential backend
+services for web and mobile app development. Among its core services are Authentication,
+Cloud Firestore, and the Realtime Database, which together provide a powerful foundation for
+secure data handling and dynamic application behavior.
+
+         Firebase Authentication enables developers to manage user identity and access control
+in a secure and efficient manner. It supports various methods of authentication, including email
+and password, phone number, and social logins like Google or Facebook. Firebase handles
+complex processes such as account creation, login, logout, password reset, and session
+management, allowing developers to implement user access features without writing extensive
+backend code.
+
+                                  Figure 3.4a: Firebase Authentication
+
+                                                            23
+         Cloud Firestore is a scalable and flexible NoSQL document database offered by
+Firebase. It stores data in collections and documents, allowing for hierarchical organization of
+complex datasets. Firestore supports powerful querying, offline capabilities, and real-time
+synchronization. When a document is updated, connected clients receive the updated data
+immediately, making it ideal for apps requiring live data updates, such as task managers or real-
+time dashboards. Firestore also ensures high reliability, scalability, and security through access
+rules and regional replication.
+
+                                  Figure 3.4b: Firebase Cloud Firestore
+         The Firebase Realtime Database is another NoSQL database designed for low-latency
+synchronization of data across clients in real time. It stores data in a JSON tree structure, which
+makes it well-suited for applications where data relationships are simple but need to be updated
+quickly across many devices. As soon as any data changes, all connected devices receive the
+update instantly. This feature is particularly useful in applications like chat apps, multiplayer
+games, or live location tracking systems.
+
+                                                            24
+                                Figure 3.4c: Firebase Realtime Database
+         Together, Firebase Authentication, Cloud Firestore, and the Realtime Database provide
+developers with the tools to securely manage users and deliver fast, synchronized data
+experiences across devices. These services reduce backend complexity and accelerate the
+development process for real-time, user-centric applications.
+Frontend
+
+                               Figure 3.4d: Web-Dashboard(Login page)
+                                                            25
+         HTML (HyperText Markup Language) is the backbone of any web page, defining the
+structure and content. It's used to create elements like headings, paragraphs, links, forms, and
+other components of a website. In this case, HTML would define the layout of the web page,
+such as where the map will be rendered, where data will be displayed, and how the page will
+interact with users.
+For instance, the HTML might include a <div> element to hold the map, and other elements to
+display real-time data, like location information or Firebase data.
+
+                            Figure 3.4e: Web-Dashboard(Select Tails Page)
+         CSS (Cascading Style Sheets) is used for styling HTML elements, allowing for the
+customization of layouts, colors, fonts, and other visual aspects of the web page. In the context
+of a website using Leaflet maps, CSS can be used to make the map fit a specific size and
+positioning on the screen, ensuring it appears correctly across different devices.
+         For example, you would use CSS to define the size of the map area, ensuring that it fills
+the screen or specific section of the page, and also to style additional elements like buttons or
+data displays.
+         Leaflet is a JavaScript library used to create interactive maps. It allows you to embed
+maps in your website and add various layers, markers, and interactive features. Leaflet uses
+tile-based maps, where the map is divided into small tiles that load as the user pans and zooms
+around the map.
+
+                                                            26
+         In the context of the website, Leaflet would be used to display a map based on latitude
+and longitude data. The map could show the location of objects (like users or devices), markers
+representing specific places, or dynamic data such as movement or geofencing zones.
+
+                            Figure 3.4f: Web-Dashboard(Tail1 Data Page)
+         Geofencing is a concept in location-based services where a virtual boundary (a
+geofence) is defined around a geographic location. When a device enters or exits this predefined
+area, a specific event or action is triggered.
+         In the context of the website, geofencing would be used to monitor the movement of a
+device. For example, a Animal location could be tracked, and if they exit a specific region an
+event could be triggered, such as Alarms, sending a notification or updating the map.
+         To implement geofencing, you would define a geographic area (often using a circular
+or polygonal region) and constantly check if the user's current location is inside or outside this
+region. If the user's location crosses the boundary, the system can react accordingly--perhaps
+by sending alerts.
+
+                                                            27
+                          Figure 3.4g: Web-Dashboard(Historical data Page)
+         Chart.js is a powerful, simple-to-use JavaScript library for creating beautiful charts and
+graphs on web pages. It's lightweight and flexible, making it an excellent choice for visualizing
+data in a clear, interactive, and aesthetically pleasing manner. Chart.js supports a variety of
+chart types and is highly customizable.
+
+                                                            28
+CHAPTER- 4: IMPLEMENTATION
+
+                                          29
+4.1 Hardware Setup
+
+Lora node (Transmitter side)
+
+                               Figure 4.1a: LoRa node(Circuit Diagram)
+This circuit is a solar-powered wildlife tracking and environmental monitoring system designed
+around an Arduino Nano. It integrates a GPS module to determine the animal's location and a
+DHT11 sensor to monitor the surrounding temperature and humidity. This combination allows
+researchers to not only track the movement of wildlife but also observe the environmental
+conditions they are exposed to.
+The system uses a LoRa module (RYLR-998) to transmit the collected location and
+environmental data over long distances, ideal for use in remote habitats. Power is supplied by
+a lithium-ion battery, which is charged using solar panels through a Mini Solar Li-Po Charger
+(CN3065). A DC-DC boost converter then steps up the battery voltage to a stable 5V to reliably
+power the Arduino and all connected modules.
+The DHT11 provides real-time temperature and humidity readings, while the GPS tracks
+precise coordinates. The Arduino Nano processes this data and transmits it via the LoRa
+module. This design is compact, energy-efficient, and fully autonomous, making it ideal for
+long-term wildlife research projects where both animal tracking and environmental data are
+critical.
+
+                                                            30
+Lora Gateway (Receiver side)
+
+                             Figure 4.1b: LoRa Gateway(Circuit Diagram)
+This circuit is a solar-powered LoRa gateway system built using a NodeMCU (ESP8266)
+microcontroller. It receives data from LoRa nodes, it can display and forward it via Wi-Fi, such
+as to a cloud.
+The LoRa module is connected to the NodeMCU for receiving data from remote sensors. An
+OLED display is also connected to show real-time data locally. The NodeMCU acts as the
+brain, processing and forwarding incoming LoRa data using its built-in Wi-Fi.
+Power comes from a lithium-ion battery, which is charged by solar panels through a CN3065
+solar charging module. The battery output goes to the NodeMCU through the charger's load
+output, providing stable power for continuous operation, even in remote areas.
+This setup makes the gateway self-sufficient and ideal for use in off-grid environments where
+monitoring wildlife or environmental data is needed.
+
+                                                            31
+4.2 Data Transmission
+
+         The data transmission in the Wildlife Tracking System use of LoRa technology for
+long-range, low-power communication.
+Data Collection
+
+         Each LoRa-based node is attached to an animal and equipped with a GPS module for
+real-time location tracking, and a DHT11 sensor to measure temperature and humidity. This
+allows the system to monitor both animal movement and the environmental conditions they
+experience.
+LoRa-Based Transmission
+
+         The combined location and environmental data is transmitted wirelessly via LoRa
+technology. LoRa offers long-range, low-power communication on sub-GHz frequencies (433
+MHz, 868 MHz, or 915 MHz), which is essential for remote, off-grid wildlife habitats.
+LoRa Gateway Aggregation
+
+         A LoRa Gateway, built using a NodeMCU (ESP8266) and a LoRa receiver module,
+receives data from multiple tracking nodes. It processes and aggregates this data, acting as a
+bridge between the field devices and the internet.
+Cloud Storage with Firebase
+
+         The gateway sends the received data to Firebase Cloud Firestore, providing secure,
+scalable, and real-time cloud storage. Firebase also allows instant synchronization across all
+clients, so researchers can track animal data and environmental metrics in real time.
+Visualization and Smart Alerts
+
+         A mobile app or web dashboard displays real-time and historical data. The system
+includes geo-fencing, so alerts are triggered if an animal enters or exits predefined zones.
+Environmental readings from the DHT11 sensor also help assess the conditions wildlife is
+exposed to. Access to the system is secured via Firebase Authentication.
+
+                                                            32
+4.3 Cloud Integration
+
+         The Wildlife Tracking System integrates cloud computing to efficiently store, process,
+and manage real-time data collected from tracked animals. The system uses Firebase Cloud
+Firestore, a cloud-based NoSQL database, to handle and synchronize data seamlessly. Here's
+how the cloud integration works:
+
+Data Transmission to the Cloud
+         After collecting GPS and sensor data, LoRa-based nodes transmit the information to a
+
+LoRa Gateway. The gateway processes and forwards this data to the cloud using an internet
+connection. This ensures that all collected data is uploaded to Firebase Cloud Firestore in real-
+time.
+Cloud Storage and Management
+
+         The Firebase Cloud Firestore acts as the primary cloud database, offering:
+     Real-time data storage: Wildlife movement and environmental data are stored in
+
+         structured collections, ensuring quick access.
+     Scalability: As more tracking nodes are added, the cloud automatically scales to
+
+         accommodate increased data volume.
+     Data security and authentication: The system uses Firebase Authentication to manage
+
+         user access securely, preventing unauthorized data modifications.
+User Access and Visualization
+
+         The cloud integration allows users (researchers, conservationists, park authorities) to
+access data through:
+
+     Mobile apps and web dashboards ­ Users can log in via Firebase authentication to
+         visualize wildlife movement, receive alerts, and analyze data.
+
+                                                            33
+4.4 Web Dashboard for Monitoring
+
+         The web dashboard is an essential component of the Wildlife Tracking System,
+providing a user-friendly interface for researchers, conservationists, and park authorities to
+monitor real-time wildlife data. The dashboard is integrated with Firebase Cloud Firestore to
+display live data, analyze historical movement, and trigger alerts.
+
+Real-Time Data Visualization
+         The dashboard presents real-time GPS locations of tracked animals on an interactive
+
+map interface. Users can see the exact movement of animals, track multiple individuals, and
+apply filters based on species, location, or time range.
+
+Geo-Fencing and Alerts
+         One of the key features is geo-fencing, where users can define restricted zones. If an
+
+animal exits a designated area, the system triggers automatic alerts via Alarm. This helps in
+preventing human-wildlife conflicts and monitoring endangered species.
+
+Historical Data
+         The dashboard allows users to access historical tracking data, helping researchers
+
+analyze movement patterns, migration routes, and habitat usage over time. Graphical charts and
+provide insights into wildlife behavior.
+
+User Authentication and Access Control
+         Using Firebase Authentication, only authorized users can log in to the dashboard.
+
+Different user roles (e.g., researchers, rangers, administrators) can be assigned specific access
+permissions to ensure data security.
+
+Cloud-Based Data Access
+         Since the dashboard is connected to Firebase Cloud Firestore, users can access data
+
+from any location with an internet connection. This enables seamless remote monitoring and
+data management.
+
+         The web dashboard acts as a central hub for monitoring wildlife, providing an intuitive
+and efficient way to track animals, analyze trends, and improve conservation efforts.
+
+                                                            34
+CHAPTER 5 ­ RESULT AND DISCUSSION
+
+                                                   35
+5.1 Result and Discussion
+
+         The system successfully operated under real-world conditions using solar power,
+maintaining continuous functionality even during low sunlight. LoRa communication between
+nodes and the gateway was stable over long distances. The DHT11 and Neo6M GPS sensors
+provided accurate environmental and location data. Data was reliably uploaded to Firebase and
+synced with Google Sheets. The web dashboard effectively displayed real-time and historical
+data, and the geo-fencing feature triggered alerts as expected.
+
+         The results confirm the system's effectiveness in remote monitoring applications. Solar
+energy proved sufficient for sustainable operation, while LoRa ensured reliable long-range
+communication. The cloud integration via Firebase and Google Sheets enabled efficient data
+management and visualization. The user-friendly dashboard and geo-fencing capabilities
+enhance its potential for use in environmental monitoring, wildlife tracking, and remote asset
+management.
+
+5.2 Output Snapshot(Software)
+
+                                          Figure 5.2a: Login Page
+
+                                                            36
+Figure 5.2b: Select tail
+Figure 5.2c: Tail1 Data
+
+             37
+ Figure 5.2d: Excel Data Storing
+
+Figure 5.2e: Tail1 Historical Data
+                    38
+5.3 Output Snapshot(Hardware)
+
+                           Figure 5.3a: LoRa Gateway Receiver(Hardware)
+
+                           Figure 5.3b: LoRa Node Transmitter(Hardware)
+                                                            39
+CHAPTER 6 ­ CONCLUSION AND FUTURE
+                         SCOPE
+
+                                                     40
+6.1 Conclusion
+
+         The solar-powered IoT system for environmental monitoring and location tracking
+using LoRa technology represents a robust solution for remote and off-grid data collection. By
+integrating low-power communication protocols, cloud storage, and real-time data
+visualization, the system ensures autonomous operation with minimal energy consumption.
+This technology can be applied to various fields, from environmental monitoring and wildlife
+tracking to remote asset management, providing valuable insights in real-time.
+
+         With features such as geo-fencing for security, real-time data synchronization via
+Firebase, and data analysis through Google Sheets, the system offers a scalable, efficient, and
+reliable solution for remote IoT applications. The combination of solar power and low-energy
+communication ensures sustainability, making it ideal for deployment in remote areas where
+traditional power sources are unavailable.
+
+6.2 Future Scope
+
+This system lays the foundation for scalable and intelligent remote monitoring solutions. In the
+future, higher-precision sensors (such as DHT22, BMP280, or air quality sensors) can be
+integrated to expand environmental data collection. Additionally, machine learning models can
+be applied to the historical data to predict weather patterns or detect anomalies in wildlife
+movement.
+
+Integration with LoRaWAN for broader network connectivity and support for more nodes can
+enhance deployment in large-scale field operations. Mobile app development could further
+increase user accessibility and control. Furthermore, solar charging efficiency can be improved
+using MPPT-based charge controllers for better performance in variable weather conditions.
+
+The system can also be extended with camera modules for image-based monitoring, and
+enhanced with edge computing capabilities for offline data analysis. These advancements will
+make it suitable for use in smart agriculture, forest conservation, disaster alert systems, and
+beyond.
+
+                                                            41
+CHAPTER 7- REFERENCES
+
+                                 42
+[1] Hasan Erdinc Kocer & Bekir Koçak, "LoRa Based Stray Animals Tracking System", 2024
+59th International Scientific Conference on Information, Communication and Energy
+Systems and Technologies, Sozopol, Bulgaria ©2024 IEEE | DOI:
+10.1109/ICEST62335.2024.10639719.
+[2] Pradeep K R,Karthik P & Niranjanamurthy M, "Global Positioning System Based Wildlife
+Animal Tracking System", 2023 4th International Conference on Intelligent Engineering and
+Management (ICIEM), ©2023 IEEE | DOI: 10.1109/ICIEM59379.2023.10167080.
+[3] Zhumaniyaz Mamatnabiyev, "Animal Tracking System based on GPS sensor and
+LPWAN", 2022 International Conference on Smart Information Systems and Technologies
+(SIST), ©2022 IEEE | DOI: 10.1109/SIST54437.2022.9945724.
+[4] Joshitha C, P Kanakaraja, Mallela Divya Bhavani, Yerramsetti Naga Venkata Raman &
+Tadepalli Sravani, "LoRaWAN based Cattle Monitoring Smart System", 2021 7th International
+Conference on Electrical Energy Systems (ICEES), ©2021 IEEE | DOI:
+10.1109/ICEES51510.2021.9383749.
+[5] Mallikarjun B C, K V Suresh, R N Sumana, Pooja Supari, Prajwal H S & Pooja P, "Animal
+Tracking System using LoRa Technology", 2019 International Journal of Advanced Research
+in Basic Engineering Sciences and Technology (IJARBEST), ISSN (ONLINE):2456-5717.
+
+                                                            43
+CHAPTER 8 - APPENDICES
+
+                                 44
+45
+46
+

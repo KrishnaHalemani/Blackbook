@@ -1,0 +1,286 @@
+Autonomous Smart Shopping Cart with RFID
+          Billing and Anti-Theft System
+
+Akshay Kenjale                Shubham Gupta                             Ms. Maheshwari Marne
+Dept. of Electronics & Comm.  Dept. of Electronics & Comm.              Assistant professor
+SLRTCE, Mumbai                SLRTCE, Mumbai                            SLRTCE, Mumbai
+akshay.a.kenjale@slrtce.in    shubham.g.gupta@slrtce.in                 maheshwari.marne@slrtce.in
+Krishna Halemani              Karan Lodh
+Dept. of Electronics & Comm.  Dept. of Electronics & Comm.
+SLRTCE, Mumbai                SLRTCE, Mumbai
+khalemani@slrtce.in           karanlodh00@gmail.com
+
+    Abstract-- Modern retail environments face challenges such as       transportation tasks. Line-following robotic platforms provide a
+long checkout queues, inefficient product navigation, and risk of       simple yet reliable approach for indoor navigation using infrared
+unbilled item placement. This paper presents the design and             sensing techniques [5]. Such systems can be effectively adapted
+implementation of an autonomous smart shopping cart that                for retail applications to assist customers in locating desired
+integrates line-following navigation, RFID-based automated billing,     product aisles while reducing physical effort.
+and a load-cell-assisted anti-theft mechanism. The proposed system
+utilizes an Arduino Nano microcontroller to coordinate infrared             Security remains another important concern in automated
+sensors for path tracking, an RFID reader for product identification,   billing environments. Load-cell-based weight sensing systems
+and a weight sensing unit for real-time verification of scanned items.  interfaced with high-resolution analog-to-digital converters
+Users can select their desired shopping aisle using push-button         enable accurate real-time weight monitoring for verification
+inputs, enabling the cart to navigate predefined store paths            purposes [2]. The integration of microcontroller platforms such
+autonomously. The billing information is continuously updated and       as the ATmega328P-based Arduino Nano offers a cost-effective
+displayed on an LCD module, thereby reducing dependency on              and flexible solution for coordinating sensing, navigation, and
+centralized billing counters. The weight comparison mechanism           billing operations within a single embedded framework [3].
+enhances security by detecting discrepancies between expected and
+actual cart weight. Experimental testing demonstrates reliable              Recent research efforts have also explored intelligent trolley
+navigation accuracy and effective prevention of unscanned product       systems that combine RFID-based billing with IoT-enabled
+placement. The proposed solution offers a cost-effective and scalable   monitoring to enhance shopping efficiency and reduce checkout
+approach toward queue-free and intelligent retail automation            dependency [6]. However, the integration of autonomous
+systems.                                                                navigation, automated billing, and weight-assisted anti-theft
+                                                                        verification within a standalone embedded platform remains a
+    Keywords-- Smart Shopping Cart, RFID Billing System, Line           significant research challenge.
+Following Robot, Load Cell Security, Retail Automation, Arduino
+Nano.                                                                       Therefore, this paper presents the design and implementation
+                                                                        of an autonomous smart shopping cart capable of line-following
+                           I. INTRODUCTION                              navigation, real-time RFID billing, and load-cell-based security
+                                                                        verification. The proposed system aims to reduce checkout
+    The rapid growth of automation technologies has                     congestion, improve shopping convenience, and provide a
+significantly transformed modern retail systems by improving            scalable solution for next-generation retail automation.
+operational efficiency and customer convenience. Traditional
+shopping methods require customers to manually search for                                     II. RELATED WORK
+products and wait in long queues for billing, leading to increased
+shopping time and reduced user satisfaction. To overcome these               Automation in retail environments has gained considerable
+challenges, smart retail solutions integrating embedded systems         research attention in recent years due to the increasing demand
+and automation techniques are being actively explored.                  for efficient billing and improved customer assistance. RFID-
+                                                                        based smart shopping systems have been widely explored to
+    Radio Frequency Identification (RFID) technology has                reduce manual billing effort and minimize checkout waiting
+emerged as an effective solution for automated product                  time. Khedkar and Thepade proposed an RFID-enabled billing
+identification and billing due to its ability to perform contactless    system that allows automatic product identification and real-
+data transmission and fast tag detection [1]. Several smart             time price calculation, thereby improving shopping
+shopping systems have been developed using RFID modules to              convenience [4]. However, the system primarily focuses on
+minimize human intervention during billing operations [4].              billing automation and does not incorporate intelligent
+However, many existing solutions focus only on billing                  navigation or security verification mechanisms.
+automation and lack intelligent navigation and physical security
+verification mechanisms.                                                    Autonomous robotic platforms have also been investigated
+                                                                        for indoor transportation and guidance applications. Line-
+    In parallel, autonomous mobile robots have been widely              following robots offer a reliable and low-cost solution for
+implemented in industrial and service environments for guided           structured navigation in industrial and commercial
+                                                                        environments. Thakur et al. presented an autonomous line-
+following robotic system designed for material handling             without providing a fully integrated and secure shopping
+applications, demonstrating effective path tracking using           assistance system.
+infrared sensing techniques [5]. Such navigation approaches
+can be adapted for retail assistance systems to guide customers                           IV. PROPOSED SYSTEM
+toward specific product aisles.                                         The proposed system presents the design of an
+                                                                    autonomous smart shopping cart intended to improve
+    Security enhancement in automated shopping environments         shopping efficiency by integrating navigation assistance,
+remains a critical challenge. Load-cell-based verification          automated billing, and security verification within a single
+systems using high-resolution analog-to-digital converters such     embedded platform.
+as the HX711 have been utilized in weighing and monitoring
+applications to detect weight variations accurately [2]. The
+integration of such weight sensing mechanisms with RFID-
+based billing can help prevent fraudulent item placement.
+
+    Recent advancements in intelligent trolley systems have
+further explored the integration of IoT technologies for real-
+time inventory monitoring and digital billing. Rahman et al.
+proposed a smart trolley framework that combines RFID
+identification with wireless communication to enhance retail
+automation and reduce dependency on centralized billing
+counters [6]. Despite these developments, limited research has
+focused on integrating autonomous navigation, automated
+billing, and weight-assisted anti-theft verification within a
+single standalone embedded platform. This research aims to
+address this gap by proposing a cost-effective autonomous
+smart shopping cart system.
+
+                    III. EXISTING SYSTEM                                               (Fig. 1: System Block Diagram)
+
+    Traditional retail shopping systems primarily rely on               The overall architecture of the system consists of sensing,
+manual product selection and centralized billing counters.          control, navigation, and billing modules coordinated by an
+Customers are required to search for desired products within        Arduino Nano microcontroller. The block diagram illustrates
+large store environments and subsequently wait in long queues       the interaction between input sensors, processing unit, motor
+for payment processing. This approach increases shopping time       control circuitry, and user interface components. The
+and often results in customer dissatisfaction during peak hours.    microcontroller acts as the central processing unit
+                                                                    responsible for decision making and system coordination.
+    To improve billing efficiency, several automated billing
+systems based on RFID technology have been developed.                   The navigation mechanism of the smart cart is based on a
+These systems enable automatic identification of products           line-following technique suitable for structured indoor
+placed in the cart and generate the total bill without requiring    environments such as supermarkets. Infrared reflective
+manual barcode scanning [4]. Although such systems reduce           sensors are positioned at the front section of the cart to detect
+billing time, they do not provide assistance in product             predefined guide paths on the floor. Based on sensor output
+navigation within the store. Customers still need to locate items   signals, the controller adjusts motor speed and direction
+manually, which can be inconvenient in large supermarkets.          using a motor driver module. Intersection detection logic
+                                                                    enables the cart to identify junction points and stop at user-
+    Furthermore, most existing smart trolley solutions lack         selected destinations.
+effective security mechanisms to prevent unscanned product
+placement. Without physical verification methods, customers             Product identification and billing are performed using an
+may intentionally or unintentionally add items without proper       RFID reader module interfaced with the microcontroller
+billing, leading to inventory loss and reduced system reliability.  through serial communication. Each product is equipped
+While load-cell-based weighing technologies are widely used         with a passive RFID tag containing a unique identification
+in industrial measurement applications [2], their integration       code. When a product is placed inside the cart, the RFID
+with retail billing systems remains limited.                        reader scans the tag and retrieves stored product details such
+                                                                    as price and weight. The billing information is continuously
+    Autonomous robotic navigation technologies such as line-        updated and displayed on an LCD module, thereby reducing
+following mechanisms have been successfully applied in              dependency on centralized checkout counters.
+industrial transportation systems [5]. However, their adoption
+in smart retail trolley systems is still at an early stage.
+Additionally, many proposed smart trolley frameworks depend
+on IoT connectivity and centralized servers for billing and
+monitoring operations, which increases system complexity and
+deployment cost [6].
+
+    Therefore, existing retail automation solutions either focus
+only on billing automation or only on robotic navigation,
+                                                                    User interaction is enabled through push-button inputs
+                                                                that allow selection of destination aisles and confirmation of
+                                                                checkout operations. The entire system is powered by a
+                                                                rechargeable battery with appropriate voltage regulation to
+                                                                ensure safe operation of electronic components. The
+                                                                proposed design aims to provide a cost-effective and scalable
+                                                                solution for intelligent retail automation by combining
+                                                                robotic mobility with automated billing and security
+                                                                verification.
+
+                 (Fig. 2: Line Following Flowchart)
+
+    To enhance system security, a load-cell-based weight
+verification mechanism is integrated into the cart structure.
+The load cell measures the total weight of items placed inside
+the cart and transmits the data to the controller via an HX711
+signal conditioning module. The controller compares the
+measured weight with the cumulative expected weight of
+scanned products. If a significant mismatch is detected, the
+system generates an alert indicating the presence of
+unscanned items and temporarily restricts the checkout
+operation.
+
+                                                                (Fig.4 Anti-Theft Flowchart)
+
+                                                                            V. HARDWARE IMPLEMENTATION
+
+                                                                    The hardware architecture of the proposed autonomous
+                                                                smart shopping cart is designed using a combination of
+                                                                sensing, control, actuation, and display modules integrated
+                                                                through an Arduino Nano microcontroller. The hardware
+                                                                components are selected based on cost effectiveness, ease of
+                                                                interfacing, and suitability for indoor retail automation
+                                                                applications.
+
+                                                                    The Arduino Nano, based on the ATmega328P
+                                                                microcontroller, serves as the central processing unit of the
+                                                                system. It receives input signals from navigation sensors,
+                                                                RFID module, and weight sensing unit, and accordingly
+                                                                controls the motor driver and display interface. The compact
+                                                                size and sufficient number of digital and analog input/output
+                                                                pins make it suitable for embedded robotic applications.
+
+                                                                (Fig. 5: Arduino Nano Microcontroller)
+
+(Fig. 3: RFID Billing Process Flowchart)
+    For product identification and automated billing, an                       (Fig. 9: Load Cell with HX711 Module)
+MFRC522 RFID reader module is utilized. The module
+operates using SPI communication protocol and is capable of          A 16×2 LCD display with I2C interface is used to present
+reading passive RFID tags attached to retail products. Upon      billing information, system alerts, and user instructions.
+successful tag detection, the reader transmits the unique        Push-button switches are provided for destination selection
+product identification data to the controller for bill           and checkout confirmation. The entire hardware system is
+computation and verification.                                    powered using a rechargeable 12V battery, with a buck
+                                                                 converter module used to regulate the supply voltage to 5V
+             (Fig. 6: MFRC522 RFID Reader Module)                for logic components.
+    The navigation mechanism employs infrared reflective
+sensor modules for line detection. These sensors                                     (Fig 10: 16 x 2 LCD Display)
+continuously monitor the presence of predefined guide paths
+on the store floor and provide digital feedback signals to the                               VI. RESULTS
+controller. Based on sensor inputs, the Arduino Nano                 The performance of the proposed autonomous smart
+generates appropriate control signals for directional            shopping cart system was evaluated through simulation-
+movement of the cart.                                            based testing and functional validation of individual
+                                                                 modules. The navigation system based on infrared line-
+                   (Fig 7: IR Sensor Module here)                following sensors demonstrated reliable path detection and
+    To enable autonomous motion, two DC geared motors are        directional control under predefined indoor track conditions.
+driven using an L298N dual H-bridge motor driver module.         The junction detection mechanism enabled the cart to
+The driver allows bidirectional control of motor rotation and    accurately count intersections and stop at the user-selected
+provides sufficient current capability for trolley movement.     destination, ensuring effective autonomous navigation
+The differential drive configuration ensures smooth              within a structured retail environment.
+navigation along the defined path.
+                                                                     The RFID-based billing module was tested for product
+               (Fig. 8. L298N Motor Driver Module)               identification accuracy and response time. The MFRC522
+    For security verification, a load cell weight sensor         reader successfully detected RFID tags within its operating
+interfaced through an HX711 signal conditioning module is        range and transmitted product identification data to the
+incorporated. The load cell measures the total weight of         microcontroller for bill computation. The billing
+items placed inside the cart and converts mechanical force       information, including product count and total cost, was
+into electrical signals. The HX711 amplifier provides high-      displayed on the LCD module in real time. This approach
+resolution digital output to the controller for accurate weight  significantly reduces dependency on centralized billing
+comparison.                                                      counters and improves overall checkout efficiency.
+
+                                                                     To enhance system security, the load-cell-based weight
+                                                                 verification mechanism was evaluated by comparing the
+                                                                 measured cart weight with the expected cumulative weight
+                                                                 of scanned products. The system was able to detect weight
+                                                                 discrepancies beyond a predefined threshold and generate an
+                                                                 alert signal indicating the possibility of unbilled item
+                                                                 placement. During such conditions, the checkout operation
+                                                                 was temporarily restricted until verification was completed.
+                                                                 This mechanism improves the reliability and integrity of
+                                                                 automated billing systems.
+
+                                                                     The motor driver module enabled smooth bidirectional
+                                                                 motion of the cart during navigation trials. The differential
+                                                                 drive configuration ensured stable movement along the
+                                                                 predefined path without significant deviation. The overall
+                                                                 integration of sensing, navigation, billing, and security
+modules demonstrated the feasibility of implementing a cost-
+effective autonomous smart shopping solution suitable for
+indoor retail automation.
+
+    The results indicate that the proposed system has the
+potential to reduce customer waiting time, improve shopping
+convenience, and minimize billing errors through intelligent
+automation and embedded system integration.
+
+           VII. CONCLUSION AND FUTURE SCOPE
+    This paper presented the design of an autonomous smart
+shopping cart integrating line-following navigation, RFID-
+based automated billing, and load-cell-based anti-theft
+verification. The proposed system aims to reduce checkout
+time, improve shopping convenience, and enhance security
+in retail environments. By combining embedded sensing,
+navigation, and billing functions within a single platform, the
+system offers a cost-effective solution for intelligent retail
+automation. Future work may focus on real-time prototype
+implementation, wireless database connectivity, and
+advanced obstacle detection to further improve system
+performance.
+
+                             REFERENCES
+
+     [1] NXP Semiconductors, "MFRC522 Standard
+     Performance MIFARE RFID Reader Datasheet," 2016.
+
+     [2] Avia Semiconductor, "HX711 24-Bit ADC for
+     Weigh Scales Datasheet," 2018.
+
+     [3] Microchip Technology Inc., "ATmega328P
+     Microcontroller Datasheet," 2018.
+
+     [4] S. Khedkar and S. Thepade, "RFID-Based Smart
+     Shopping Cart System," International Journal of
+     Advanced Research in Computer Engineering, vol. 5,
+     no. 3, pp. 45­49, 2016.
+
+     [5] M. Rahman et al., "IoT Based Smart Shopping
+     Trolley for Automated Billing System," IEEE
+     International Conference on Smart Computing, 2018.
+
+     [6] P. Swain and R. Patnaik, "Design of Line Following
+     Robot Using Infrared Sensors," IEEE Conference on
+     Robotics and Automation, 2017.
+
+     [7] A. Kulkarni et al., "Automated Billing System Using
+     RFID and Embedded Systems," International Journal of
+     Engineering Research & Technology, vol. 6, no. 4,
+     2017.
+
+     [8] J. Borenstein and Y. Koren, "The Vector Field
+     Histogram--Fast Obstacle Avoidance for Mobile
+     Robots," IEEE Transactions on Robotics and
+     Automation, vol. 7, no. 3, 1991.
+
+     [9] H. Liu et al., "Weight-Based Security Verification
+     System for Smart Retail Applications," IEEE Access,
+     vol. 7, pp. 101234­101242, 2019.
+
+     [10] Arduino, "Arduino Nano Technical
+     Specifications," Arduino Official Documentation, 2020.
+
